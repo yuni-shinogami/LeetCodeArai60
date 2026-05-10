@@ -58,7 +58,7 @@ function hasCycle(head: ListNode | null): boolean {
     if (head === null) return false
     let i = 0
     let current_head = head
-    while (i < 10**5){
+    while (i < 10**5) {
         if (current_head.next === null) return false
         i++
         current_head = current_head.next

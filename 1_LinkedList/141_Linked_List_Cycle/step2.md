@@ -36,7 +36,7 @@ function hasCycle(head: ListNode | null): boolean {
     let current_first = head
     let current_slow = head
 
-    while (current_first !== null && current_first.next !== null){
+    while (current_first !== null && current_first.next !== null) {
         current_first = current_first.next.next
         current_slow = current_slow.next
         if (current_first === current_slow) return true
@@ -93,7 +93,7 @@ function hasCycle(head: ListNode | null): boolean {
     const list_node_set = new Set();
     list_node_set.add(head)
 
-    while (current_head !== null){
+    while (current_head !== null) {
         if (list_node_set.has(current_head.next)) return true
         list_node_set.add(current_head.next)
         current_head = current_head.next
