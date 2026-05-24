@@ -17,8 +17,6 @@
  */
 
 function hasCycle(head: ListNode | null): boolean {
-    if (head === null) return false
-
     let current_fast = head
     let current_slow = head
 
@@ -48,8 +46,6 @@ function hasCycle(head: ListNode | null): boolean {
  */
 
 function hasCycle(head: ListNode | null): boolean {
-    if (head === null) return false
-
     let current_head = head
     const list_node_set = new Set()
     list_node_set.add(head)
