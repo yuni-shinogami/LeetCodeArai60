@@ -10,8 +10,8 @@
   - 自力で見つけたら、チューリング賞を撮ったFloyd並に賢い・・・。Step1で1時間ぐらい格闘していたので、諦めて早めに他の人の実装読んだほうが時間無駄にならなかったな。次は、5分考えて分からなかったら答えを見る
   - https://docs.google.com/document/d/11HV35ADPo9QxJOpJQ24FcZvtvioli770WWdZZDaLOfg/edit?tab=t.0#heading=h.2k4z0wt6ytf9
 - 概念を理解したので、そのアルゴリズムを実装してみる
-  - Firstを2個ずつ、Slowを一個ずつ進める
-  - ループしているなら、SlowはどこかのタイミングでFirstと追いつき、値が一緒になる
+  - fastを2個ずつ、Slowを一個ずつ進める
+  - ループしているなら、Slowはどこかのタイミングでfastと追いつき、値が一緒になる
   - ループしていないなら、値は一緒にならない
   - 上だと思ったら違いそう。valueではなく、headそのものを比較すると上手く行った
 - 解き方が分かると、すんなりクリアできて拍子抜けした。解き方を知っているかどうか？の問題なのかな
@@ -33,13 +33,13 @@
 function hasCycle(head: ListNode | null): boolean {
     if (head === null) return false
 
-    let current_first = head
+    let current_fast = head
     let current_slow = head
 
-    while (current_first !== null && current_first.next !== null) {
-        current_first = current_first.next.next
+    while (current_fast !== null && current_fast.next !== null) {
+        current_fast = current_fast.next.next
         current_slow = current_slow.next
-        if (current_first === current_slow) return true
+        if (current_fast === current_slow) return true
     }
     return false
 };

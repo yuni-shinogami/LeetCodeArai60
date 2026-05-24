@@ -19,13 +19,13 @@
 function hasCycle(head: ListNode | null): boolean {
     if (head === null) return false
 
-    let current_first = head
+    let current_fast = head
     let current_slow = head
 
-    while (current_first !== null && current_first.next !== null) {
-        current_first = current_first.next.next
+    while (current_fast !== null && current_fast.next !== null) {
+        current_fast = current_fast.next.next
         current_slow = current_slow.next
-        if (current_first === current_slow) return true
+        if (current_fast === current_slow) return true
     }
     return false
 };
