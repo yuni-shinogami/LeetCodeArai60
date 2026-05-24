@@ -85,14 +85,14 @@ function hasCycle(head: ListNode | null): boolean {
  */
 
 function hasCycle(head: ListNode | null): boolean {
-    let current_head = head
+    let current_node = head
     const list_node_set = new Set();
     list_node_set.add(head)
 
-    while (current_head !== null) {
-        if (list_node_set.has(current_head.next)) return true
-        list_node_set.add(current_head.next)
-        current_head = current_head.next
+    while (current_node !== null) {
+        if (list_node_set.has(current_node.next)) return true
+        list_node_set.add(current_node.next)
+        current_node = current_node.next
     }
     return false
 };
